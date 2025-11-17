@@ -1,10 +1,10 @@
 """Quick diagnostic script to check what data is being loaded."""
 import pandas as pd
-from excel_loader import                                                                                                                                                                        
+from excel_loader import ExcelLoader
 from config import INPUT_DIR
 
 # Load the Excel file directly
-course_file = f"{INPUT_DIR}/course_data.xlsx"z
+course_file = f"{INPUT_DIR}/course_data.xlsx"
 df = pd.read_excel(course_file)
 
 print("="*60)
@@ -61,4 +61,3 @@ if data_frames:
 print("\n" + "="*60)
 print("DONE")
 print("="*60)
-
