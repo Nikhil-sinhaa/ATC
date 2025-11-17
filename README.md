@@ -22,9 +22,9 @@ It replaces the manual scheduling process with a **fast, reliable, Excel-based a
 | Name             | Username       | Contributions                                                                                                               |
 | ---------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | **Sugyan Singh** | Alex McDominey | `schedule_generator.py`, `main.py`, `gui.py`                                                                                |
-| **Nitish Yadav** | — Nitish Yadav     | `config.py`, `excel_exporter.py`, `excel_loader.py`, `file_manager.py`                                                      |
-| **Nikhil Sinha** | — Nikhil-sinhaa    | `exam_scheduler.py`, `seating_arrangement.py`                                                                               |
-| **Naveena Sree** | — Naveena24146    | Dataset creation — `classrooms.xlsx`, `courses.xlsx`, `student_data.xlsx`, `faculty_availability.xlsx`, and `check_data.py` |
+| **Nitish Yadav** | Nitish Yadav     | `config.py`, `excel_exporter.py`, `excel_loader.py`, `file_manager.py`                                                      |
+| **Nikhil Sinha** | Nikhil-sinhaa    | `exam_scheduler.py`, `seating_arrangement.py`                                                                               |
+| **Naveena Sree** | Naveena24146    | Dataset creation — `classrooms.xlsx`, `courses.xlsx`, `student_data.xlsx`, `faculty_availability.xlsx`, and `check_data.py` |
 
 ---
 
