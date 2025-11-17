@@ -1,10 +1,16 @@
 """
 gui.py — modern CrystalTimetable-style UI
-but wired to your timetable generator logic (main.py / TimetableGenerator).
+wired to timetable generator logic (main.py / TimetableGenerator).
 """
 
 import os
 import sys
+
+# ensure project root is on path BEFORE importing project modules
+PROJECT_ROOT = os.path.abspath(os.path.dirname(__file__))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 import shutil
 import threading
 import time
@@ -12,16 +18,11 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, scrolledtext
 import uuid
 
-from seating_arrangement import SeatingArrangementGenerator
-
-# Ensure project root is on path
-PROJECT_ROOT = os.path.abspath(os.path.dirname(__file__))
-if PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, PROJECT_ROOT)
-
+# safe imports (after sys.path set)
 from file_manager import FileManager
 from main import TimetableGenerator
-
+from seating_arrangement import SeatingArrangementGenerator
+from config import TARGET_SEMESTERS
 
 # ------------------------------------------------------------
 # Redirect logs to GUI terminal
@@ -34,11 +35,16 @@ class GuiLogger:
     def write(self, data):
         if not data:
             return
+        # widget calls must be from main thread; this is only used for writing text
         with self.lock:
-            self.textbox.configure(state="normal")
-            self.textbox.insert("end", data)
-            self.textbox.see("end")
-            self.textbox.configure(state="disabled")
+            try:
+                self.textbox.configure(state="normal")
+                self.textbox.insert("end", data)
+                self.textbox.see("end")
+                self.textbox.configure(state="disabled")
+            except tk.TclError:
+                # if text widget destroyed or threading issue, fallback to stdout
+                sys.__stdout__.write(data)
 
     def flush(self):
         pass
@@ -54,6 +60,7 @@ class TimetableUI:
         self.root.geometry("1150x700")
         self.root.configure(bg="#f0f3f7")
 
+        # track only user-selected files — selecting them should NOT trigger any generation
         self.files = {
             "course_data.xlsx": {"path": None, "label": None},
             "classroom_data.xlsx": {"path": None, "label": None},
@@ -74,7 +81,10 @@ class TimetableUI:
     # --------------------------------------------------------
     def setup_styles(self):
         style = ttk.Style()
-        style.theme_use("clam")
+        try:
+            style.theme_use("clam")
+        except Exception:
+            pass
         style.configure("FlatButton.TLabel",
                         background="#0052cc", foreground="white",
                         font=("Segoe UI", 11, "bold"),
@@ -82,14 +92,14 @@ class TimetableUI:
 
     # --------------------------------------------------------
     def build_layout(self):
-        # ---------------- Top Title Bar ----------------
+        # top bar
         top = tk.Frame(self.root, bg="#0052cc", height=60)
         top.pack(fill="x")
         tk.Label(top, text="📅 Academic & Exam Timetable Scheduler",
                  fg="white", bg="#0052cc",
                  font=("Segoe UI", 22, "bold")).pack(pady=10)
 
-        # ---------------- Buttons Row ----------------
+        # file buttons row
         btn_row = tk.Frame(self.root, bg="#f0f3f7")
         btn_row.pack(fill="x", pady=12)
 
@@ -100,7 +110,7 @@ class TimetableUI:
 
         self.add_button(btn_row, "📁 Choose Output Folder", self.choose_output, "#fd7e14").pack(side="left", padx=8)
 
-        # ---------------- Actions Row ----------------
+        # action buttons
         act_row = tk.Frame(self.root, bg="#f0f3f7")
         act_row.pack(fill="x", pady=5)
 
@@ -108,17 +118,16 @@ class TimetableUI:
         self.add_button(act_row, "🧪 Generate Exam Timetable", self.run_exam, "#dc3545").pack(side="left", padx=10)
         self.add_button(act_row, "🚀 Generate ALL", self.run_all, "#20c997").pack(side="left", padx=10)
 
-        # ---------------- Labels showing selected files ----------------
+        # labels showing file selection
         label_frame = tk.Frame(self.root, bg="#f0f3f7")
         label_frame.pack(fill="x", pady=8)
-
         for i, key in enumerate(self.files.keys()):
             lbl = tk.Label(label_frame, text=f"{key}: (not selected)",
                            font=("Segoe UI", 10), bg="#f0f3f7", fg="#444")
             lbl.grid(row=i, column=0, sticky="w", padx=20, pady=2)
             self.files[key]["label"] = lbl
 
-        # ---------------- Log Terminal ----------------
+        # terminal log
         term_frame = tk.Frame(self.root, bg="#e9ecef")
         term_frame.pack(fill="both", expand=True, padx=12, pady=12)
 
@@ -142,12 +151,13 @@ class TimetableUI:
         return btn
 
     # --------------------------------------------------------
-    # File handling
+    # File handling (purely UI: selecting files MUST NOT trigger generation)
     # --------------------------------------------------------
     def pick(self, key):
         path = filedialog.askopenfilename(title=f"Select {key}", filetypes=[("Excel Files", "*.xlsx")])
         if not path:
             return
+        # update UI only — do NOT call any generation or background work here
         self.files[key]["path"] = path
         self.files[key]["label"].configure(text=f"{key}: {os.path.basename(path)}", fg="green")
         self.log(f"[+] Selected {key}: {path}\n")
@@ -160,30 +170,31 @@ class TimetableUI:
         self.log(f"[+] Output directory set to: {path}\n")
 
     # --------------------------------------------------------
-
+    # Copy selected files into a temp input folder for the run.
+    # This is called only when user presses Generate.
+    # --------------------------------------------------------
     def prepare_inputs(self):
-        # Create unique temp input folder
         FileManager.setup_directories()
+
         temp_id = uuid.uuid4().hex[:8]
         input_dir = os.path.join(FileManager.INPUT_DIR, f"run_{temp_id}")
         os.makedirs(input_dir, exist_ok=True)
 
-        # Redirect FileManager.INPUT_DIR to temp run folder
+        # point FileManager to this temp run folder
         FileManager.INPUT_DIR = input_dir
 
-        # Required files
         required = ["course_data.xlsx", "classroom_data.xlsx"]
         for req in required:
             if not self.files[req]["path"]:
                 messagebox.showerror("Missing File", f"{req} is not selected!")
                 return False
 
-        # Copy user-selected files into TEMP folder
+        # copy only when user triggered generation
         for name, info in self.files.items():
             if info["path"]:
                 dst = os.path.join(input_dir, name)
                 try:
-                    shutil.copyfile(info["path"], dst)   # safe copy
+                    shutil.copyfile(info["path"], dst)
                     self.log(f"[+] Copied {info['path']} → {dst}\n")
                 except PermissionError:
                     self.log(f"[!] File {name} is open in Excel. Close Excel and try again.\n")
@@ -194,7 +205,8 @@ class TimetableUI:
 
         return True
 
-
+    # --------------------------------------------------------
+    # Main runner (only started by pressing one of Generate buttons)
     # --------------------------------------------------------
     def run_thread(self, mode):
         if self.running:
@@ -205,6 +217,7 @@ class TimetableUI:
             return
 
         def worker():
+            # redirect stdout/stderr into GUI terminal
             self.running = True
             sys.stdout = self.logger
             sys.stderr = self.logger
@@ -214,7 +227,7 @@ class TimetableUI:
             try:
                 generator = TimetableGenerator()
 
-                # 1) Environment Setup
+                # environment setup and load data
                 print("Starting Timetable Generator...")
                 generator.setup_environment()
                 generator.get_data_summary()
@@ -239,8 +252,8 @@ class TimetableUI:
                         import traceback
                         traceback.print_exc()
 
-                    # Summary printing
-                    generator.print_summary(success_count, len(generator.schedule_generator.SEMESTERS))
+                    # use config constant for summary size (safe)
+                    generator.print_summary(success_count, len(TARGET_SEMESTERS))
 
                 # ----------------------
                 # 3) Generate EXAM Timetable
@@ -267,16 +280,18 @@ class TimetableUI:
                     if conflicts:
                         print("\nROOM ALLOCATION CONFLICTS DETECTED:")
                         for c in conflicts:
-                            sem = c['semester']
-                            day = c['day']
-                            slot = c['slot']
-                            room = c['room']
-                            entries = "; ".join([f"{dept}:{course} ({session})" for dept, course, session in c['entries']])
+                            sem = c.get('semester')
+                            day = c.get('day')
+                            slot = c.get('slot')
+                            room = c.get('room')
+                            entries = "; ".join([f"{dept}:{course} ({session})" for dept, course, session in c.get('entries', [])])
                             print(f"  - {sem} {day} {slot} | Room {room} -> {entries}")
                     else:
                         print("\nNo room allocation conflicts detected.")
-                except:
+                except Exception as e:
                     print("\nRoom conflict validation could not be completed.")
+                    import traceback
+                    traceback.print_exc()
 
                 # ----------------------
                 # 5) Seating Arrangement Generation
@@ -286,7 +301,8 @@ class TimetableUI:
                     print("GENERATING SEATING ARRANGEMENTS")
                     print("="*80)
                     seating_gen = SeatingArrangementGenerator(generator.data_frames, generator.schedule_generator)
-                    if seating_gen.generate_seating_arrangements():
+                    seating_success = seating_gen.generate_seating_arrangements()
+                    if seating_success:
                         print("SUCCESS: Seating arrangements generated")
                     else:
                         print("FAILED: Seating arrangement generation failed")
@@ -301,6 +317,7 @@ class TimetableUI:
                 traceback.print_exc()
 
             finally:
+                # restore std streams and running flag
                 self.log("\n✔ Task Completed.\n")
                 sys.stdout = self._orig_stdout
                 sys.stderr = self._orig_stderr
@@ -316,6 +333,9 @@ class TimetableUI:
     # --------------------------------------------------------
     def log(self, text):
         ts = time.strftime("%H:%M:%S")
+        # ensure newline formatting is consistent in GUI
+        if not text.endswith("\n"):
+            text = text + "\n"
         self.logger.write(f"[{ts}] {text}")
 
 
