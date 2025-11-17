@@ -252,18 +252,6 @@ All outputs are saved in the **chosen output folder**.
 * Multi-department mixing
 * Room allocation logic
 
----
-
-# 📈 Future Improvements
-
-* PDF timetable export
-* Faculty workload optimizer
-* Web application (Flask/Django)
-* Notification system for students
-* Multi-semester auto-planning
-
----
-
 # 🙏 Acknowledgment
 
 We thank **Dr. Vivekraj** for his guidance, suggestions, and continuous support throughout the project.
