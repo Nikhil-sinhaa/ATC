@@ -210,21 +210,94 @@ class TimetableUI:
             self.log(f"\n🚀 Starting Mode: {mode}\n\n")
 
             try:
-                gen = TimetableGenerator()
-                gen.setup_environment()
+                generator = TimetableGenerator()
 
+                # 1) Environment Setup
+                print("Starting Timetable Generator...")
+                generator.setup_environment()
+                generator.get_data_summary()
+
+                # ----------------------
+                # 2) Generate Academic Timetables
+                # ----------------------
                 if mode in ("academic", "all"):
-                    gen.get_data_summary()
-                    gen.generate_timetables()
+                    success_count = generator.generate_timetables()
 
-                if mode in ("exam", "all"):
+                    # Semester 7 unified timetable
+                    print("\n" + "="*80)
+                    print("GENERATING SEMESTER 7 UNIFIED TIMETABLE")
+                    print("="*80)
                     try:
-                        gen.exam_scheduler.export_exam_timetable()
-                    except:
-                        gen.exam_scheduler.generate_exam_schedule()
+                        if generator.excel_exporter.export_semester7_timetable():
+                            print("SUCCESS: Semester 7 timetable generated")
+                        else:
+                            print("FAILED: Semester 7 timetable generation failed")
+                    except Exception as e:
+                        print(f"ERROR generating Semester 7 timetable: {e}")
+                        import traceback
+                        traceback.print_exc()
+
+                    # Summary printing
+                    generator.print_summary(success_count, len(generator.schedule_generator.SEMESTERS))
+
+                # ----------------------
+                # 3) Generate EXAM Timetable
+                # ----------------------
+                if mode in ("exam", "all"):
+                    print("\n" + "="*80)
+                    print("GENERATING EXAM TIMETABLE")
+                    print("="*80)
+                    try:
+                        if generator.exam_scheduler.export_exam_timetable():
+                            print("SUCCESS: Exam timetable generated")
+                        else:
+                            print("FAILED: Exam timetable generation failed")
+                    except Exception as e:
+                        print(f"ERROR generating exam timetable: {e}")
+                        import traceback
+                        traceback.print_exc()
+
+                # ----------------------
+                # 4) Validate Room Conflicts
+                # ----------------------
+                try:
+                    conflicts = generator.schedule_generator.validate_room_conflicts()
+                    if conflicts:
+                        print("\nROOM ALLOCATION CONFLICTS DETECTED:")
+                        for c in conflicts:
+                            sem = c['semester']
+                            day = c['day']
+                            slot = c['slot']
+                            room = c['room']
+                            entries = "; ".join([f"{dept}:{course} ({session})" for dept, course, session in c['entries']])
+                            print(f"  - {sem} {day} {slot} | Room {room} -> {entries}")
+                    else:
+                        print("\nNo room allocation conflicts detected.")
+                except:
+                    print("\nRoom conflict validation could not be completed.")
+
+                # ----------------------
+                # 5) Seating Arrangement Generation
+                # ----------------------
+                try:
+                    print("\n" + "="*80)
+                    print("GENERATING SEATING ARRANGEMENTS")
+                    print("="*80)
+                    seating_gen = SeatingArrangementGenerator(generator.data_frames, generator.schedule_generator)
+                    if seating_gen.generate_seating_arrangements():
+                        print("SUCCESS: Seating arrangements generated")
+                    else:
+                        print("FAILED: Seating arrangement generation failed")
+                except Exception as e:
+                    print(f"ERROR generating seating arrangements: {e}")
+                    import traceback
+                    traceback.print_exc()
 
             except Exception as e:
-                print(f"Error: {e}")
+                print(f"ERROR: {e}")
+                import traceback
+                traceback.print_exc()
+
             finally:
                 self.log("\n✔ Task Completed.\n")
                 sys.stdout = self._orig_stdout
