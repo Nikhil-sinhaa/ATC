@@ -894,4 +894,3 @@ class SeatingArrangementGenerator:
             import traceback
             traceback.print_exc()
             return False
-

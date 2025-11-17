@@ -1,12 +1,11 @@
 """Configuration settings for the timetable generator."""
 import os
 
-# Get the directory where this config file is located
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+INPUT_DIR_PATH = os.path.join(BASE_DIR, "sdtt_inputs")
+OUTPUT_DIR_PATH = os.path.join(BASE_DIR, "output")
 
-INPUT_DIR_PATH = "C:/Users/ASUS/OneDrive/Desktop/tt/sdtt_inputs" 
-OUTPUT_DIR_PATH ="C:/Users/ASUS/OneDrive/Desktop/tt/output" 
 
 # Use direct path if provided, otherwise use relative path
 if INPUT_DIR_PATH:
