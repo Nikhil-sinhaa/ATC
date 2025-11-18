@@ -598,11 +598,11 @@ class ExcelExporter:
                         clean_schedule.to_excel(w, sheet_name=sheet_name, index=True, startrow=0)
                         
                         # Apply color coding to schedule grid
-                        try:
-                            ws = w.sheets[sheet_name]
-                            self._apply_color_coding(ws, clean_schedule, start_row=1, start_col=1)
-                        except Exception as e:
-                            print(f"    WARNING: Could not apply color coding to {sheet_name}: {e}")
+                        # try:
+                        #     ws = w.sheets[sheet_name]
+                        #     self._apply_color_coding(ws, clean_schedule, start_row=1, start_col=1)
+                        # except Exception as e:
+                        #     print(f"    WARNING: Could not apply color coding to {sheet_name}: {e}")
                         
                         # Get course details for this session
                         course_details = self._get_course_details_for_session(semester, department, PRE_MID)
@@ -654,11 +654,11 @@ class ExcelExporter:
                         clean_schedule.to_excel(w, sheet_name=sheet_name, index=True, startrow=0)
                         
                         # Apply color coding to schedule grid
-                        try:
-                            ws = w.sheets[sheet_name]
-                            self._apply_color_coding(ws, clean_schedule, start_row=1, start_col=1)
-                        except Exception as e:
-                            print(f"    WARNING: Could not apply color coding to {sheet_name}: {e}")
+                        # try:
+                        #     ws = w.sheets[sheet_name]
+                        #     self._apply_color_coding(ws, clean_schedule, start_row=1, start_col=1)
+                        # except Exception as e:
+                        #     print(f"    WARNING: Could not apply color coding to {sheet_name}: {e}")
                         
                         # Get course details for this session
                         course_details = self._get_course_details_for_session(semester, department, POST_MID)
@@ -1241,11 +1241,11 @@ class ExcelExporter:
                 clean_schedule.to_excel(w, sheet_name='Timetable', index=True, startrow=0)
                 
                 # Apply color coding
-                try:
-                    ws = w.sheets['Timetable']
-                    self._apply_color_coding(ws, clean_schedule, start_row=1, start_col=1)
-                except Exception as e:
-                    print(f"    WARNING: Could not apply color coding: {e}")
+                # try:
+                #     ws = w.sheets['Timetable']
+                #     self._apply_color_coding(ws, clean_schedule, start_row=1, start_col=1)
+                # except Exception as e:
+                #     print(f"    WARNING: Could not apply color coding: {e}")
                 
                 # Format timetable worksheet
                 try:
