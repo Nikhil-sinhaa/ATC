@@ -603,27 +603,36 @@ class SeatingArrangementGenerator:
                 return
             
             # Define colors
-            room_header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")  # Blue
-            room_header_font = Font(bold=True, size=14, color="FFFFFF")  # White text
-            
-            section_header_fill = PatternFill(start_color="366092", end_color="366092", fill_type="solid")  # Dark blue
-            section_header_font = Font(bold=True, size=11, color="FFFFFF")  # White text
-            
-            window_fill = PatternFill(start_color="B4C6E7", end_color="B4C6E7", fill_type="solid")  # Light blue
-            window_font = Font(bold=True, size=12, color="000000")
-            
-            door_fill = PatternFill(start_color="D9E1F2", end_color="D9E1F2", fill_type="solid")  # Very light blue
-            door_font = Font(bold=True, size=11, color="000000")
-            
-            col1_fill = PatternFill(start_color="E2EFDA", end_color="E2EFDA", fill_type="solid")  # Light green
-            col2_fill = PatternFill(start_color="FFF2CC", end_color="FFF2CC", fill_type="solid")  # Light yellow
-            col3_fill = PatternFill(start_color="FCE4D6", end_color="FCE4D6", fill_type="solid")  # Light orange
-            col4_fill = PatternFill(start_color="DEEBF7", end_color="DEEBF7", fill_type="solid")  # Light blue
-            
-            col_header_fill = PatternFill(start_color="70AD47", end_color="70AD47", fill_type="solid")  # Green
-            col_header_font = Font(bold=True, size=10, color="FFFFFF")
-            
-            student_font = Font(size=9, color="000000")
+            # Aesthetic pastel color palette
+
+            # Headers
+            room_header_fill = PatternFill(start_color="E6E6FA", end_color="E6E6FA", fill_type="solid")  # Lavender
+            room_header_font = Font(bold=True, size=14, color="444444")  # Charcoal text
+
+            section_header_fill = PatternFill(start_color="FFE5B4", end_color="FFE5B4", fill_type="solid")  # Soft Peach
+            section_header_font = Font(bold=True, size=11, color="444444")
+
+            # Special cells
+            window_fill = PatternFill(start_color="D6EAF8", end_color="D6EAF8", fill_type="solid")  # Soft Sky Blue
+            window_font = Font(bold=True, size=12, color="444444")
+
+            door_fill = PatternFill(start_color="FADBD8", end_color="FADBD8", fill_type="solid")  # Pale Rose
+            door_font = Font(bold=True, size=11, color="444444")
+
+            # Student columns (soft alternating colors)
+            col1_fill = PatternFill(start_color="D5F5E3", end_color="D5F5E3", fill_type="solid")  # Mint/Sage
+            col2_fill = PatternFill(start_color="FDEBD0", end_color="FDEBD0", fill_type="solid")  # Light Peach
+            col3_fill = PatternFill(start_color="FADBD8", end_color="FADBD8", fill_type="solid")  # Light Coral
+            col4_fill = PatternFill(start_color="E8DAEF", end_color="E8DAEF", fill_type="solid")  # Light Lavender
+
+            # Column header
+            col_header_fill = PatternFill(start_color="D7BDE2", end_color="D7BDE2", fill_type="solid")  # Lavender Purple
+            col_header_font = Font(bold=True, size=10, color="444444")
+
+            # Student font
+            student_font = Font(size=9, color="444444")
+
+            # Alignment
             center_align = Alignment(horizontal='center', vertical='center', wrap_text=True)
             
             # Find all section headers, window rows, door rows, and column headers
