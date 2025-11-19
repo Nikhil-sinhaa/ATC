@@ -3,17 +3,17 @@ import os
 import time
 import pandas as pd
 from file_manager import FileManager
-from config import DEPARTMENTS, TARGET_SEMESTERS, PRE_MID, POST_MID
-from excel_loader import ExcelLoader
+from hub import DEPARTMENTS, TARGET_SEMESTERS, PRE_MID, POST_MID
+from excel_sheet_loader import ExcelSheet_Loader
 from openpyxl.styles import PatternFill, Alignment, Font
 from openpyxl.utils import get_column_letter
 
-class ExcelExporter:
+class ExcelSheetExporter:
     """Handles exporting of timetables to Excel files."""
     
-    def __init__(self, data_frames, schedule_generator):
+    def __init__(self, data_frames, timeTable_Scheduler):
         self.dfs = data_frames
-        self.schedule_gen = schedule_generator
+        self.schedule_gen = timeTable_Scheduler
         # Expanded vibrant pastel palette (readable on black text)
         self._palette = [
             "FFCDD2","F8BBD0","E1BEE7","D1C4E9","C5CAE9","BBDEFB","B3E5FC","B2EBF2",
@@ -331,12 +331,12 @@ class ExcelExporter:
         Validates that expected courses from division logic match what should be scheduled."""
         try:
             # Get all semester courses
-            sem_courses_all = ExcelLoader.get_semester_courses(self.dfs, semester)
+            sem_courses_all = ExcelSheet_Loader.get_semester_courses(self.dfs, semester)
             if sem_courses_all.empty:
                 return pd.DataFrame()
             
             # Parse LTPSC
-            sem_courses_parsed = ExcelLoader.parse_ltpsc(sem_courses_all)
+            sem_courses_parsed = ExcelSheet_Loader.parse_ltpsc(sem_courses_all)
             if sem_courses_parsed.empty:
                 return pd.DataFrame()
             
@@ -351,7 +351,7 @@ class ExcelExporter:
                 return pd.DataFrame()
             
             # Divide by session
-            pre_mid_courses, post_mid_courses = ExcelLoader.divide_courses_by_session(dept_courses, department, all_sem_courses=sem_courses_parsed)
+            pre_mid_courses, post_mid_courses = ExcelSheet_Loader.divide_courses_by_session(dept_courses, department, all_sem_courses=sem_courses_parsed)
             
             # Select appropriate session
             if session_type == PRE_MID:
@@ -868,7 +868,7 @@ class ExcelExporter:
             if not sheet_keys:
                 # Try loading from course_data.xlsx directly
                 try:
-                    from config import INPUT_DIR
+                    from hub import INPUT_DIR
                     course_file = os.path.join(INPUT_DIR, 'course_data.xlsx')
                     if os.path.exists(course_file):
                         xl_file = pd.ExcelFile(course_file)
@@ -963,7 +963,7 @@ class ExcelExporter:
             if not sheet_keys:
                 # Try loading from course_data.xlsx directly
                 try:
-                    from config import INPUT_DIR
+                    from hub import INPUT_DIR
                     course_file = os.path.join(INPUT_DIR, 'course_data.xlsx')
                     if os.path.exists(course_file):
                         xl_file = pd.ExcelFile(course_file)
@@ -1178,8 +1178,8 @@ class ExcelExporter:
                 
                 # 1. Generate unified timetable with baskets
                 # For 7th semester: classes only from 9:00 AM to 5:30 PM
-                from config import DAYS, TEACHING_SLOTS, LECTURE_DURATION
-                from config import LUNCH_SLOTS
+                from hub import DAYS, TEACHING_SLOTS, LECTURE_DURATION
+                from hub import LUNCH_SLOTS
                 
                 # Filter slots to only include 9:00 AM to 5:30 PM (17:30)
                 # Slots start from '09:00-09:30' and go until '17:00-17:30'

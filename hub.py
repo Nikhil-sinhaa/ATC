@@ -1,4 +1,4 @@
-"""Configuration settings for the timetable generator."""
+"""huburation settings for the timetable generator."""
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -43,7 +43,7 @@ POST_MID = 'Post-Mid'
 # Minor subject
 MINOR_SUBJECT = "Minor"
 
-# Time scheduling configuration
+# Time scheduling huburation
 DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI']
 
 # Teaching time slots in 30-minute increments (07:30 - 17:30)

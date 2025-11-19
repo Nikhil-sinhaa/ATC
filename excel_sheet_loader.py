@@ -2,9 +2,9 @@
 import pandas as pd
 import os
 import re
-from config import INPUT_DIR, REQUIRED_FILES, OPTIONAL_FILES, DEPARTMENTS, MINOR_SUBJECT
+from hub import INPUT_DIR, REQUIRED_FILES, OPTIONAL_FILES, DEPARTMENTS, MINOR_SUBJECT
 
-class ExcelLoader:
+class ExcelSheet_Loader:
     """Handles loading of Excel files for all data inputs."""
     _department_normalization_map = None
     _two_credit_course_session_map = {}
@@ -12,7 +12,7 @@ class ExcelLoader:
     @staticmethod
     def _get_department_normalization_map():
         """Build a normalization map for department names to ensure consistent matching."""
-        if ExcelLoader._department_normalization_map is None:
+        if ExcelSheet_Loader._department_normalization_map is None:
             normalization_map = {}
 
             def add_variants(label, target):
@@ -34,13 +34,13 @@ class ExcelLoader:
             # Add generic CSE base label to ensure base entries are handled
             add_variants("CSE", "CSE")
 
-            ExcelLoader._department_normalization_map = normalization_map
+            ExcelSheet_Loader._department_normalization_map = normalization_map
 
-        return ExcelLoader._department_normalization_map
+        return ExcelSheet_Loader._department_normalization_map
 
     @staticmethod
     def _normalize_department_label(label):
-        """Normalize department names to match configured department labels."""
+        """Normalize department names to match hubured department labels."""
         if pd.isna(label):
             return ""
 
@@ -48,7 +48,7 @@ class ExcelLoader:
         if label_str == "":
             return ""
 
-        normalization_map = ExcelLoader._get_department_normalization_map()
+        normalization_map = ExcelSheet_Loader._get_department_normalization_map()
         lookup_key = re.sub(r"[^A-Z0-9]", "", label_str.upper())
         normalized = normalization_map.get(lookup_key)
 
@@ -183,7 +183,7 @@ class ExcelLoader:
             normalized_departments = []
             unknown_departments = set()
             for raw_label in sem_courses['Department']:
-                normalized = ExcelLoader._normalize_department_label(raw_label)
+                normalized = ExcelSheet_Loader._normalize_department_label(raw_label)
                 if normalized == "":
                     unknown_departments.add(str(raw_label))
                 normalized_departments.append(normalized)
@@ -701,7 +701,7 @@ class ExcelLoader:
             original_input_codes = set(courses_df['Course Code'].dropna().astype(str))
 
         # Apply shared 2-credit course coordination across CSE/DSAI/ECE
-        pre_mid_courses, post_mid_courses = ExcelLoader._apply_two_credit_sharing(
+        pre_mid_courses, post_mid_courses = ExcelSheet_Loader._apply_two_credit_sharing(
             pre_mid_courses,
             post_mid_courses,
             department,
@@ -765,7 +765,7 @@ class ExcelLoader:
                 return df
             return df[df['Course Code'] != code].reset_index(drop=True)
 
-        shared_map = ExcelLoader._two_credit_course_session_map.setdefault(semester_id, {})
+        shared_map = ExcelSheet_Loader._two_credit_course_session_map.setdefault(semester_id, {})
 
         # Detect electives in the current session DataFrames to avoid moving them.
         # Electives must remain in BOTH sessions, regardless of credits.

@@ -1,16 +1,16 @@
 """Core scheduling logic for generating timetables from Excel data."""
 import pandas as pd
 import random
-from config import DAYS, TEACHING_SLOTS, LECTURE_DURATION, TUTORIAL_DURATION, LAB_DURATION, MINOR_DURATION
-from config import PRE_MID, POST_MID, MINOR_SUBJECT, MINOR_CLASSES_PER_WEEK, DEPARTMENTS
-from config import MINOR_SLOTS, LUNCH_SLOTS
-from excel_loader import ExcelLoader
+from hub import DAYS, TEACHING_SLOTS, LECTURE_DURATION, TUTORIAL_DURATION, LAB_DURATION, MINOR_DURATION
+from hub import PRE_MID, POST_MID, MINOR_SUBJECT, MINOR_CLASSES_PER_WEEK, DEPARTMENTS
+from hub import MINOR_SLOTS, LUNCH_SLOTS
+from excel_sheet_loader import ExcelSheet_Loader
 
-class ScheduleGenerator:
+class TimeTableScheduler:
     """Generates weekly class schedules for semesters and departments from Excel data."""
     
     def __init__(self, data_frames):
-        """Initialize ScheduleGenerator with data frames."""
+        """Initialize TimeTableScheduler with data frames."""
         self.dfs = data_frames
         # Track global slots per semester to avoid clashes between departments in same semester
         self.semester_global_slots = {}
@@ -243,7 +243,7 @@ class ScheduleGenerator:
             schedule.loc[day, slot] = f"{course_code}{suffix}"
     
     def _schedule_minor_classes(self, schedule, department, session, semester_id):
-        """Schedule Minor subject classes ONLY in configured MINOR_SLOTS (e.g., 07:30-08:30 split).
+        """Schedule Minor subject classes ONLY in hubured MINOR_SLOTS (e.g., 07:30-08:30 split).
         All departments/sections in a semester get the same minor slots."""
         # Skip minor scheduling entirely for semester 1 as per requirement
         if int(semester_id) == 1:
@@ -260,7 +260,7 @@ class ScheduleGenerator:
                 minor_starts.append(s)
         
         if not minor_starts:
-            # nothing to schedule if config mismatched
+            # nothing to schedule if hub mismatched
             return
         
         semester_key = f"sem_{semester_id}"
@@ -1283,13 +1283,13 @@ class ScheduleGenerator:
             self.semester_global_slots[semester_key] = {}
         
         # Get ALL courses for the semester (including duplicated CSE-B courses)
-        sem_courses_all = ExcelLoader.get_semester_courses(self.dfs, semester_id)
+        sem_courses_all = ExcelSheet_Loader.get_semester_courses(self.dfs, semester_id)
         if sem_courses_all.empty:
             print(f"    ERROR: No courses found for semester {semester_id} in the input file")
             return self._initialize_schedule()
         
         # Enforce LTPSC strictly across the semester, get only LTPSC-valid courses (minors kept)
-        sem_courses_parsed = ExcelLoader.parse_ltpsc(sem_courses_all)
+        sem_courses_parsed = ExcelSheet_Loader.parse_ltpsc(sem_courses_all)
         if sem_courses_parsed.empty:
             print(f"    ERROR: No LTPSC-valid courses available for semester {semester_id}")
             return self._initialize_schedule()
@@ -1308,7 +1308,7 @@ class ScheduleGenerator:
             return self._initialize_schedule()
         
         # Divide courses by session using the parsed semester-wide view for shared-course detection
-        pre_mid_courses, post_mid_courses = ExcelLoader.divide_courses_by_session(dept_courses, department, all_sem_courses=sem_courses_parsed)
+        pre_mid_courses, post_mid_courses = ExcelSheet_Loader.divide_courses_by_session(dept_courses, department, all_sem_courses=sem_courses_parsed)
         
         # Select courses for this session
         if session_type == PRE_MID:

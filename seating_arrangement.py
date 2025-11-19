@@ -2,21 +2,21 @@
 import pandas as pd
 import random
 import os
-from config import INPUT_DIR, OUTPUT_DIR
+from hub import INPUT_DIR, OUTPUT_DIR
 from file_manager import FileManager
-from excel_loader import ExcelLoader
-from exam_scheduler import ExamScheduler
+from excel_sheet_loader import ExcelSheet_Loader
+from examination_scheduler import ExaminationScheduler
 from openpyxl.styles import PatternFill, Alignment, Font, Border, Side
 from openpyxl.utils import get_column_letter
 
 class SeatingArrangementGenerator:
     """Generates seating arrangements for exam classrooms."""
     
-    def __init__(self, data_frames, schedule_generator):
+    def __init__(self, data_frames, timeTable_Scheduler):
         self.dfs = data_frames
-        self.schedule_gen = schedule_generator
-        self.exam_scheduler = ExamScheduler(data_frames, schedule_generator)
-        self.exam_classrooms = self.exam_scheduler.exam_classrooms
+        self.schedule_gen = timeTable_Scheduler
+        self.examination_scheduler = ExaminationScheduler(data_frames, timeTable_Scheduler)
+        self.exam_classrooms = self.examination_scheduler.exam_classrooms
         self.student_data = self._load_student_data()
         self.exam_schedule = self._get_exam_schedule()
         self.classroom_capacities = self._get_classroom_capacities()
@@ -49,8 +49,8 @@ class SeatingArrangementGenerator:
         exam_schedule = {}
         
         # Get Pre-Mid and Post-Mid courses
-        pre_mid_courses = self.exam_scheduler.get_all_pre_mid_courses()
-        post_mid_courses = self.exam_scheduler.get_all_post_mid_courses()
+        pre_mid_courses = self.examination_scheduler.get_all_pre_mid_courses()
+        post_mid_courses = self.examination_scheduler.get_all_post_mid_courses()
         
         # Calculate required number of exam days (same logic as export_exam_timetable)
         def calculate_required_days(courses_df):
@@ -95,7 +95,7 @@ class SeatingArrangementGenerator:
         # Use the maximum of both
         num_days = max(pre_mid_days, post_mid_days)
         
-        # Generate exam days list (same as exam_scheduler)
+        # Generate exam days list (same as examination_scheduler)
         base_days = ['Saturday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
         exam_days = []
         for i in range(num_days):
@@ -110,7 +110,7 @@ class SeatingArrangementGenerator:
         
         # Schedule exams to get day/session assignments
         if not pre_mid_courses.empty:
-            mid_fn_df, mid_an_df = self.exam_scheduler.schedule_exams(pre_mid_courses, num_days=num_days)
+            mid_fn_df, mid_an_df = self.examination_scheduler.schedule_exams(pre_mid_courses, num_days=num_days)
             
             # Parse FN schedule
             for day in exam_days:
@@ -135,7 +135,7 @@ class SeatingArrangementGenerator:
                                 exam_schedule[key] = 'Pre-Mid'
         
         if not post_mid_courses.empty:
-            end_fn_df, end_an_df = self.exam_scheduler.schedule_exams(post_mid_courses, num_days=num_days)
+            end_fn_df, end_an_df = self.examination_scheduler.schedule_exams(post_mid_courses, num_days=num_days)
             
             # Parse FN schedule
             for day in exam_days:
@@ -239,7 +239,7 @@ class SeatingArrangementGenerator:
         # Cache semester courses
         for semester in semesters:
             if semester not in self._semester_courses_cache:
-                sem_courses = ExcelLoader.get_semester_courses(self.dfs, int(semester))
+                sem_courses = ExcelSheet_Loader.get_semester_courses(self.dfs, int(semester))
                 self._semester_courses_cache[int(semester)] = sem_courses
         
         # Pre-compute student courses and build reverse index
@@ -772,8 +772,8 @@ class SeatingArrangementGenerator:
         
         # Get exam days dynamically from exam schedule (same calculation as exam timetable)
         # This ensures seating arrangements match the exam timetable
-        pre_mid_courses = self.exam_scheduler.get_all_pre_mid_courses()
-        post_mid_courses = self.exam_scheduler.get_all_post_mid_courses()
+        pre_mid_courses = self.examination_scheduler.get_all_pre_mid_courses()
+        post_mid_courses = self.examination_scheduler.get_all_post_mid_courses()
         
         def calculate_required_days(courses_df):
             """Calculate minimum days needed based on max courses per department."""
@@ -807,7 +807,7 @@ class SeatingArrangementGenerator:
         post_mid_days = calculate_required_days(post_mid_courses) if not post_mid_courses.empty else 7
         num_days = max(pre_mid_days, post_mid_days)
         
-        # Generate exam days list (same as exam_scheduler)
+        # Generate exam days list (same as examination_scheduler)
         base_days = ['Saturday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
         exam_days = []
         for i in range(num_days):

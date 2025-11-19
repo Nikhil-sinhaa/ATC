@@ -1,6 +1,6 @@
 """File management utilities for Excel file handling."""
 import os
-from config import INPUT_DIR, OUTPUT_DIR, REQUIRED_FILES
+from hub import INPUT_DIR, OUTPUT_DIR, REQUIRED_FILES
 
 class FileManager:
     """Manages file operations for the timetable generator."""

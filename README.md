@@ -21,10 +21,10 @@ It replaces the manual scheduling process with a **fast, reliable, Excel-based a
 
 | Name             | Username       | Contributions                                                                                                               |
 | ---------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **Sugyan Singh** | Alex McDominey | `schedule_generator.py`, `main.py`, `gui.py`                                                                                |
-| **Nitish Yadav** | Nitish Yadav     | `config.py`, `excel_exporter.py`, `excel_loader.py`, `file_manager.py`                                                      |
-| **Nikhil Sinha** | Nikhil-sinhaa    | `exam_scheduler.py`, `seating_arrangement.py`                                                                               |
-| **Naveena Sree** | Naveena24146    | Dataset creation — `classrooms.xlsx`, `courses.xlsx`, `student_data.xlsx`, `faculty_availability.xlsx`, and `check_data.py` |
+| **Sugyan Singh** | Alex McDominey | `timeTable_Scheduler.py`, `main.py`, `gui.py`                                                                                |
+| **Nitish Yadav** | Nitish Yadav     | `hub.py`, `excel_sheet_exporter.py`, `excel_sheet_loader.py`, `file_manager.py`                                                      |
+| **Nikhil Sinha** | Nikhil-sinhaa    | `examination_scheduler.py`, `seating_arrangement.py`                                                                               |
+| **Naveena Sree** | Naveena24146    | Dataset creation — `classrooms.xlsx`, `courses.xlsx`, `student_data.xlsx`, `faculty_availability.xlsx`, and `verify_data.py` |
 
 ---
 
@@ -90,13 +90,13 @@ Automatic-Time-Table-Final_2.0/
 │
 ├── gui.py
 ├── main.py
-├── schedule_generator.py
-├── exam_scheduler.py
+├── timeTable_Scheduler.py
+├── examination_scheduler.py
 ├── seating_arrangement.py
 │
-├── config.py
-├── excel_loader.py
-├── excel_exporter.py
+├── hub.py
+├── excel_sheet_loader.py
+├── excel_sheet_exporter.py
 ├── file_manager.py
 │
 ├── sdtt_input/                           # ← All Excel input files are inside this folder
@@ -105,7 +105,7 @@ Automatic-Time-Table-Final_2.0/
 │     ├── faculty_availability.xlsx
 │     ├── student_data.xlsx
 │ 
-├── check_data.py
+├── verify_data.py
 │
 └── README.md
 ```
@@ -198,7 +198,7 @@ All required input files must be placed inside the `sdtt_input` directory:
 ### Sanity Checking Script
 
 ```
-sdtt_input/check_data.py
+sdtt_input/verify_data.py
 ```
 
 ---

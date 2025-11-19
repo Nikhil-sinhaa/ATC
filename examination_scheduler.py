@@ -2,15 +2,15 @@
 import pandas as pd
 import random
 from file_manager import FileManager
-from excel_loader import ExcelLoader
-from config import TARGET_SEMESTERS, DEPARTMENTS, PRE_MID, POST_MID, DAYS
+from excel_sheet_loader import ExcelSheet_Loader
+from hub import TARGET_SEMESTERS, DEPARTMENTS, PRE_MID, POST_MID, DAYS
 
-class ExamScheduler:
+class ExaminationScheduler:
     """Handles scheduling of exams for Pre-Mid and Post-Mid courses."""
     
-    def __init__(self, data_frames, schedule_generator):
+    def __init__(self, data_frames, timeTable_Scheduler):
         self.dfs = data_frames
-        self.schedule_gen = schedule_generator
+        self.schedule_gen = timeTable_Scheduler
         self.exam_classrooms = self._get_exam_classrooms()
         self.faculty_list = self._get_faculty_list()
     
@@ -20,12 +20,12 @@ class ExamScheduler:
         
         for semester in TARGET_SEMESTERS:
             # Get all semester courses
-            sem_courses_all = ExcelLoader.get_semester_courses(self.dfs, semester)
+            sem_courses_all = ExcelSheet_Loader.get_semester_courses(self.dfs, semester)
             if sem_courses_all.empty:
                 continue
             
             # Parse LTPSC
-            sem_courses_parsed = ExcelLoader.parse_ltpsc(sem_courses_all)
+            sem_courses_parsed = ExcelSheet_Loader.parse_ltpsc(sem_courses_all)
             if sem_courses_parsed.empty:
                 continue
             
@@ -42,7 +42,7 @@ class ExamScheduler:
                     continue
                 
                 # Divide by session
-                pre_mid_courses, post_mid_courses = ExcelLoader.divide_courses_by_session(
+                pre_mid_courses, post_mid_courses = ExcelSheet_Loader.divide_courses_by_session(
                     dept_courses, department, all_sem_courses=sem_courses_parsed
                 )
                 
@@ -71,12 +71,12 @@ class ExamScheduler:
         
         for semester in TARGET_SEMESTERS:
             # Get all semester courses
-            sem_courses_all = ExcelLoader.get_semester_courses(self.dfs, semester)
+            sem_courses_all = ExcelSheet_Loader.get_semester_courses(self.dfs, semester)
             if sem_courses_all.empty:
                 continue
             
             # Parse LTPSC
-            sem_courses_parsed = ExcelLoader.parse_ltpsc(sem_courses_all)
+            sem_courses_parsed = ExcelSheet_Loader.parse_ltpsc(sem_courses_all)
             if sem_courses_parsed.empty:
                 continue
             
@@ -93,7 +93,7 @@ class ExamScheduler:
                     continue
                 
                 # Divide by session
-                pre_mid_courses, post_mid_courses = ExcelLoader.divide_courses_by_session(
+                pre_mid_courses, post_mid_courses = ExcelSheet_Loader.divide_courses_by_session(
                     dept_courses, department, all_sem_courses=sem_courses_parsed
                 )
                 

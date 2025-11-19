@@ -1,7 +1,7 @@
 """Quick diagnostic script to check what data is being loaded."""
 import pandas as pd
-from excel_loader import ExcelLoader
-from config import INPUT_DIR
+from excel_sheet_loader import ExcelSheet_Loader
+from hub import INPUT_DIR
 
 # Load the Excel file directly
 course_file = f"{INPUT_DIR}/course_data.xlsx"
@@ -41,18 +41,18 @@ if len(missing_credits) > 0:
         print(f"      - {row['Course Code']}: {row['Course Name']}")
 
 print("\n" + "="*60)
-print("Now testing with ExcelLoader to see what gets included...")
+print("Now testing with ExcelSheet_Loader to see what gets included...")
 print("="*60)
 
-# Test ExcelLoader
-data_frames = ExcelLoader.load_all_data()
+# Test ExcelSheet_Loader
+data_frames = ExcelSheet_Loader.load_all_data()
 if data_frames:
     for semester in [1, 3, 5]:
         print(f"\nSemester {semester}:")
-        sem_courses = ExcelLoader.get_semester_courses(data_frames, semester)
+        sem_courses = ExcelSheet_Loader.get_semester_courses(data_frames, semester)
         print(f"  After get_semester_courses: {len(sem_courses)} courses")
         
-        parsed_courses = ExcelLoader.parse_ltpsc(sem_courses)
+        parsed_courses = ExcelSheet_Loader.parse_ltpsc(sem_courses)
         print(f"  After parse_ltpsc: {len(parsed_courses)} courses")
         
         if len(sem_courses) != len(parsed_courses):

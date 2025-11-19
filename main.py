@@ -6,21 +6,21 @@ import pandas as pd
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from file_manager import FileManager
-from excel_loader import ExcelLoader
-from schedule_generator import ScheduleGenerator
-from excel_exporter import ExcelExporter
-from exam_scheduler import ExamScheduler
+from excel_sheet_loader import ExcelSheet_Loader
+from timeTable_Scheduler import TimeTableScheduler
+from excel_sheet_exporter import ExcelSheetExporter
+from examination_scheduler import ExaminationScheduler
 from seating_arrangement import SeatingArrangementGenerator
-from config import TARGET_SEMESTERS, REQUIRED_FILES, DEPARTMENTS
+from hub import TARGET_SEMESTERS, REQUIRED_FILES, DEPARTMENTS
 
 class TimetableGenerator:
     """Main class to coordinate timetable generation from Excel files."""
     
     def __init__(self):
         self.data_frames = None
-        self.schedule_generator = None
-        self.excel_exporter = None
-        self.exam_scheduler = None
+        self.timeTable_Scheduler = None
+        self.excel_sheet_exporter = None
+        self.examination_scheduler = None
     
     def setup_environment(self):
         """Set up the environment and load Excel data."""
@@ -43,13 +43,13 @@ class TimetableGenerator:
             FileManager.list_input_files()
             raise Exception("Missing required Excel files")
         
-        self.data_frames = ExcelLoader.load_all_data()
+        self.data_frames = ExcelSheet_Loader.load_all_data()
         if self.data_frames is None:
             raise Exception("Failed to load data from Excel files")
         
-        self.schedule_generator = ScheduleGenerator(self.data_frames)
-        self.excel_exporter = ExcelExporter(self.data_frames, self.schedule_generator)
-        self.exam_scheduler = ExamScheduler(self.data_frames, self.schedule_generator)
+        self.timeTable_Scheduler = TimeTableScheduler(self.data_frames)
+        self.excel_sheet_exporter = ExcelSheetExporter(self.data_frames, self.timeTable_Scheduler)
+        self.examination_scheduler = ExaminationScheduler(self.data_frames, self.timeTable_Scheduler)
         print("Environment setup completed")
     
     def generate_timetables(self, semesters=None):
@@ -70,7 +70,7 @@ class TimetableGenerator:
         for semester in semesters:
             print(f"\n\nPROCESSING SEMESTER {semester}")
             print("-" * 50)
-            if self.excel_exporter.export_semester_timetable(semester):
+            if self.excel_sheet_exporter.export_semester_timetable(semester):
                 success_count += 1
                 print(f"SUCCESS: Semester {semester} completed successfully")
             else:
@@ -131,7 +131,7 @@ def main():
             print("\n" + "="*80)
             print("GENERATING SEMESTER 7 UNIFIED TIMETABLE")
             print("="*80)
-            if generator.excel_exporter.export_semester7_timetable():
+            if generator.excel_sheet_exporter.export_semester7_timetable():
                 print("SUCCESS: Semester 7 timetable generated")
             else:
                 print("FAILED: Semester 7 timetable generation failed")
@@ -147,7 +147,7 @@ def main():
             print("\n" + "="*80)
             print("GENERATING EXAM TIMETABLE")
             print("="*80)
-            if generator.exam_scheduler.export_exam_timetable():
+            if generator.examination_scheduler.export_exam_timetable():
                 print("SUCCESS: Exam timetable generated")
             else:
                 print("FAILED: Exam timetable generation failed")
@@ -158,7 +158,7 @@ def main():
 
         # Validate room allocation conflicts
         try:
-            conflicts = generator.schedule_generator.validate_room_conflicts()
+            conflicts = generator.timeTable_Scheduler.validate_room_conflicts()
             if conflicts:
                 print("\nROOM ALLOCATION CONFLICTS DETECTED:")
                 for c in conflicts:
@@ -178,7 +178,7 @@ def main():
             print("\n" + "="*80)
             print("GENERATING SEATING ARRANGEMENTS")
             print("="*80)
-            seating_gen = SeatingArrangementGenerator(generator.data_frames, generator.schedule_generator)
+            seating_gen = SeatingArrangementGenerator(generator.data_frames, generator.timeTable_Scheduler)
             if seating_gen.generate_seating_arrangements():
                 print("SUCCESS: Seating arrangements generated")
             else:
