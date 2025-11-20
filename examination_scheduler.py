@@ -14,6 +14,43 @@ class ExaminationScheduler:
         self.exam_classrooms = self._get_exam_classrooms()
         self.faculty_list = self._get_faculty_list()
     
+    def _convert_exam_schedule_to_list_format(self, fn_df, an_df, exam_days, exam_type):
+        """Convert exam timetable grid to list format."""
+        list_data = []
+        
+        # Process FN session (10:00 AM - 11:30 AM)
+        for day in exam_days:
+            if day in fn_df.columns and not fn_df.empty:
+                courses_str = fn_df[day].iloc[0] if len(fn_df[day]) > 0 else ''
+                if courses_str and str(courses_str).strip():
+                    courses = [c.strip() for c in str(courses_str).split(',') if c.strip()]
+                    for course in courses:
+                        list_data.append({
+                            'Date': day,  # Will be replaced with actual date later
+                            'Time Slot': '10:00 to 11:30',
+                            'Session': 'FN',
+                            'Course Code': course,
+                            'Exam Type': exam_type
+                        })
+        
+        # Process AN session (03:00 PM - 04:30 PM)
+        for day in exam_days:
+            if day in an_df.columns and not an_df.empty:
+                courses_str = an_df[day].iloc[0] if len(an_df[day]) > 0 else ''
+                if courses_str and str(courses_str).strip():
+                    courses = [c.strip() for c in str(courses_str).split(',') if c.strip()]
+                    for course in courses:
+                        list_data.append({
+                            'Date': day,  # Will be replaced with actual date later
+                            'Time Slot': '15:00 to 16:30',
+                            'Session': 'AN',
+                            'Course Code': course,
+                            'Exam Type': exam_type
+                        })
+        
+        return pd.DataFrame(list_data)
+
+
     def get_all_pre_mid_courses(self):
         """Get all Pre-Mid courses from all target semesters."""
         all_pre_mid = []
@@ -632,131 +669,46 @@ class ExaminationScheduler:
         except Exception as e:
             print(f"    WARNING: Could not format exam worksheet: {e}")
     
-    def _create_exam_sheet(self, fn_df, an_df, exam_days):
-        """Create a formatted exam sheet with FN and AN sections."""
+    def _create_exam_sheet(self, fn_df, an_df, exam_days, exam_type):
+        """Create exam sheet in list format instead of grid format."""
         from datetime import datetime, timedelta
-        import calendar
         
-        # Find next Saturday from today (or use a fixed start date)
-        # For now, use a sample date range (Sept 20, 2025 onwards)
+        # Convert to list format
+        exam_list_df = self._convert_exam_schedule_to_list_format(fn_df, an_df, exam_days, exam_type)
+        
+        if exam_list_df.empty:
+            return pd.DataFrame(columns=['Date', 'Day', 'Time Slot', 'Session', 'Course Code', 'Exam Type'])
+        
+        # Generate actual dates
         start_date = datetime(2025, 9, 20)  # Saturday, Sept 20, 2025
-        
-        # Create dates for each day
-        dates = []
-        current_date = start_date
-        day_names_short = ['Sat', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Mon']
-        day_names_full = ['Saturday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Monday']
-        
         day_to_date = {}
         current_date = start_date
         
         for i, day in enumerate(exam_days):
             if i == 0:
-                # First day (Saturday)
                 day_to_date[day] = start_date
                 current_date = start_date
             else:
-                # Calculate days to add based on previous day
                 prev_day = exam_days[i-1]
                 if prev_day == 'Saturday':
                     days_to_add = 2  # Skip Sunday
                 elif prev_day == 'Friday':
                     days_to_add = 3  # Skip weekend
-                elif prev_day == 'Monday' and i > 1:
-                    # If previous Monday was not first, calculate normally
-                    days_to_add = 1
                 else:
                     days_to_add = 1
                 
                 current_date += timedelta(days=days_to_add)
                 day_to_date[day] = current_date
         
-        # Create combined sheet structure
-        # Section 1: FN (10:00 AM - 11:30 AM)
-        fn_rows = []
+        # Replace day names with actual dates and add day names
+        exam_list_df['Actual Date'] = exam_list_df['Date'].map(day_to_date)
+        exam_list_df['Date'] = exam_list_df['Actual Date'].apply(lambda x: x.strftime('%d-%m-%Y') if pd.notna(x) else '')
+        exam_list_df['Day'] = exam_list_df['Actual Date'].apply(lambda x: x.strftime('%A') if pd.notna(x) else '')
         
-        # FN Header
-        fn_header = ['FN: 10:00 AM to 11:30 AM']
-        for day in exam_days:
-            fn_header.append('')
-        fn_rows.append(fn_header)
+        # Reorder columns and drop temporary column
+        final_df = exam_list_df[['Date', 'Day', 'Time Slot', 'Session', 'Course Code', 'Exam Type']]
         
-        # FN Day row
-        fn_day_row = ['']
-        for day in exam_days:
-            fn_day_row.append(day)
-        fn_rows.append(fn_day_row)
-        
-        # FN Date row
-        fn_date_row = ['']
-        for day in exam_days:
-            date = day_to_date[day]
-            fn_date_row.append(date.strftime('%d-%m-%Y'))
-        fn_rows.append(fn_date_row)
-        
-        # FN Course codes row
-        fn_course_row = ['Course Code']
-        for day in exam_days:
-            if day in fn_df.columns and not fn_df.empty:
-                courses = fn_df[day].iloc[0] if len(fn_df[day]) > 0 else ''
-                fn_course_row.append(courses if courses else '')
-            else:
-                fn_course_row.append('')
-        fn_rows.append(fn_course_row)
-        
-        # Empty row separator
-        fn_rows.append([''] * (len(exam_days) + 1))
-        
-        # Section 2: AN (03:00 PM - 04:30 PM)
-        an_rows = []
-        
-        # AN Header
-        an_header = ['AN: 03:00 PM to 04:30 PM']
-        for day in exam_days:
-            an_header.append('')
-        an_rows.append(an_header)
-        
-        # AN Day row
-        an_day_row = ['']
-        for day in exam_days:
-            an_day_row.append(day)
-        an_rows.append(an_day_row)
-        
-        # AN Date row
-        an_date_row = ['']
-        for day in exam_days:
-            date = day_to_date[day]
-            an_date_row.append(date.strftime('%d-%m-%Y'))
-        an_rows.append(an_date_row)
-        
-        # AN Course codes row
-        an_course_row = ['Course Code']
-        for day in exam_days:
-            if day in an_df.columns and not an_df.empty:
-                courses = an_df[day].iloc[0] if len(an_df[day]) > 0 else ''
-                an_course_row.append(courses if courses else '')
-            else:
-                an_course_row.append('')
-        an_rows.append(an_course_row)
-        
-        # Combine all rows
-        all_rows = fn_rows + an_rows
-        
-        # Create DataFrame
-        # Find max columns
-        max_cols = max(len(row) for row in all_rows) if all_rows else len(exam_days) + 1
-        
-        # Pad rows to same length
-        padded_rows = []
-        for row in all_rows:
-            padded_row = row + [''] * (max_cols - len(row))
-            padded_rows.append(padded_row)
-        
-        # Create column names
-        column_names = [''] + [f'Day_{i}' for i in range(1, max_cols)]
-        
-        df = pd.DataFrame(padded_rows, columns=column_names[:max_cols])
-        return df
+        return final_df
     
     def export_exam_timetable(self):
         """Export exam timetable to Excel file with FN and AN sections."""
@@ -850,36 +802,39 @@ class ExaminationScheduler:
             try:
                 with writer as w:
                     # Create Mid-Semester sheet
+                    # Create Mid-Semester sheet in LIST FORMAT
                     if not mid_fn_df.empty or not mid_an_df.empty:
-                        mid_sem_sheet = self._create_exam_sheet(mid_fn_df, mid_an_df, exam_days)
-                        mid_sem_sheet.to_excel(w, sheet_name='mid sem', index=False, header=False)
-                        print(f"  Written Mid-Semester schedule with {len(pre_mid_courses)} courses")
+                        mid_sem_sheet = self._create_exam_sheet(mid_fn_df, mid_an_df, exam_days, "Mid-Semester")
+                        mid_sem_sheet.to_excel(w, sheet_name='mid sem', index=False)
+                        print(f"  Written Mid-Semester schedule with {len(pre_mid_courses)} courses in list format")
                     else:
-                        # Create empty sheet
-                        empty_df = pd.DataFrame(columns=exam_days)
+                        # Create empty sheet with list format columns
+                        empty_df = pd.DataFrame(columns=['Date', 'Day', 'Time Slot', 'Session', 'Course Code', 'Exam Type'])
                         empty_df.to_excel(w, sheet_name='mid sem', index=False)
                         print("  WARNING: No Pre-Mid courses found - created empty Mid-Semester sheet")
                     
                     # Create End-Semester sheet
+                    # Create End-Semester sheet in LIST FORMAT
                     if not end_fn_df.empty or not end_an_df.empty:
-                        end_sem_sheet = self._create_exam_sheet(end_fn_df, end_an_df, exam_days)
-                        end_sem_sheet.to_excel(w, sheet_name='end sem', index=False, header=False)
-                        print(f"  Written End-Semester schedule with {len(post_mid_courses)} courses")
+                        end_sem_sheet = self._create_exam_sheet(end_fn_df, end_an_df, exam_days, "End-Semester")
+                        end_sem_sheet.to_excel(w, sheet_name='end sem', index=False)
+                        print(f"  Written End-Semester schedule with {len(post_mid_courses)} courses in list format")
                     else:
-                        # Create empty sheet
-                        empty_df = pd.DataFrame(columns=exam_days)
+                        # Create empty sheet with list format columns
+                        empty_df = pd.DataFrame(columns=['Date', 'Day', 'Time Slot', 'Session', 'Course Code', 'Exam Type'])
                         empty_df.to_excel(w, sheet_name='end sem', index=False)
                         print("  WARNING: No Post-Mid courses found - created empty End-Semester sheet")
                     
                     # Format worksheets
                     try:
                         # Format mid sem sheet
+                        # Format mid sem sheet (list format)
                         ws_mid = w.sheets['mid sem']
-                        self._format_exam_worksheet(ws_mid)
-                        
-                        # Format end sem sheet
+                        self._format_worksheet(ws_mid, has_index=False, start_row=1)
+
+                        # Format end sem sheet (list format)
                         ws_end = w.sheets['end sem']
-                        self._format_exam_worksheet(ws_end)
+                        self._format_worksheet(ws_end, has_index=False, start_row=1)
                         
                         print("  Applied formatting to worksheets")
                     except Exception as e:
