@@ -25,7 +25,26 @@ class ExcelSheetExporter:
         ]
         # Deterministic color mapping per exported workbook
         self._course_color_map = {}
-    
+    def _convert_schedule_to_list_format(self, schedule_df, department, session_type):
+        """Convert grid timetable to simple list format - ONE ROW PER SLOT"""
+        list_data = []
+        
+        for day in schedule_df.index:
+            for slot in schedule_df.columns:
+                course = schedule_df.loc[day, slot]
+                
+                # Only include actual courses (skip free, lunch, etc.)
+                if course not in ['LUNCH BREAK', 'Free', '-', None, '']:
+                    start_time, end_time = slot.split('-')
+                    list_data.append({
+                        'Day': day,
+                        'Time Slot': f"{start_time} to {end_time}",
+                        'Course': course,
+                        'Department': department,
+                        'Session': session_type
+                    })
+        
+        return pd.DataFrame(list_data)
     def _course_from_cell(self, val: str) -> str:
         """Extract a course identifier from a cell value."""
         if val is None:
@@ -595,8 +614,9 @@ class ExcelSheetExporter:
                         clean_schedule = pre_mid_schedule.replace('Free', '-')
                         
                         # Write schedule first
-                        clean_schedule.to_excel(w, sheet_name=sheet_name, index=True, startrow=0)
-                        
+                       # clean_schedule.to_excel(w, sheet_name=sheet_name, index=True, startrow=0)
+                        list_schedule = self._convert_schedule_to_list_format(clean_schedule, department, PRE_MID)
+                        list_schedule.to_excel(w, sheet_name=sheet_name, index=False, startrow=0)
                         # Apply color coding to schedule grid
                         # try:
                         #     ws = w.sheets[sheet_name]
@@ -610,7 +630,7 @@ class ExcelSheetExporter:
                         # Add course details below the schedule
                         if not course_details.empty:
                             # Calculate starting row (schedule rows + header + 2 blank rows)
-                            start_row = len(clean_schedule) + 3
+                            start_row = len(list_schedule) + 3
                             
                             # Write a header for course details section
                             worksheet = w.sheets[sheet_name]
@@ -629,7 +649,7 @@ class ExcelSheetExporter:
                         # Format worksheet to ensure all text is visible
                         try:
                             ws = w.sheets[sheet_name]
-                            self._format_worksheet(ws, has_index=True, start_row=1)
+                            self._format_worksheet(ws, has_index=False, start_row=1)
                         except Exception as e:
                             print(f"    WARNING: Could not format {sheet_name}: {e}")
                         
@@ -651,8 +671,9 @@ class ExcelSheetExporter:
                         clean_schedule = post_mid_schedule.replace('Free', '-')
                         
                         # Write schedule first
-                        clean_schedule.to_excel(w, sheet_name=sheet_name, index=True, startrow=0)
-                        
+                        #clean_schedule.to_excel(w, sheet_name=sheet_name, index=True, startrow=0)
+                        list_schedule = self._convert_schedule_to_list_format(clean_schedule, department, POST_MID)
+                        list_schedule.to_excel(w, sheet_name=sheet_name, index=False, startrow=0)
                         # Apply color coding to schedule grid
                         # try:
                         #     ws = w.sheets[sheet_name]
@@ -666,7 +687,7 @@ class ExcelSheetExporter:
                         # Add course details below the schedule
                         if not course_details.empty:
                             # Calculate starting row (schedule rows + header + 2 blank rows)
-                            start_row = len(clean_schedule) + 3
+                            start_row = len(list_schedule) + 3
                             
                             # Write a header for course details section
                             worksheet = w.sheets[sheet_name]
@@ -685,7 +706,7 @@ class ExcelSheetExporter:
                         # Format worksheet to ensure all text is visible
                         try:
                             ws = w.sheets[sheet_name]
-                            self._format_worksheet(ws, has_index=True, start_row=1)
+                            self._format_worksheet(ws, has_index=False, start_row=1)
                         except Exception as e:
                             print(f"    WARNING: Could not format {sheet_name}: {e}")
                         
@@ -1250,7 +1271,7 @@ class ExcelSheetExporter:
                 # Format timetable worksheet
                 try:
                     ws = w.sheets['Timetable']
-                    self._format_worksheet(ws, has_index=True, start_row=1)
+                    self._format_worksheet(ws, has_index=False, start_row=1)
                 except Exception as e:
                     print(f"    WARNING: Could not format Timetable: {e}")
                 

@@ -606,27 +606,27 @@ class SeatingArrangementGenerator:
             # Aesthetic pastel color palette
 
             # Headers
-            room_header_fill = PatternFill(start_color="E6E6FA", end_color="E6E6FA", fill_type="solid")  # Lavender
+            room_header_fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")
             room_header_font = Font(bold=True, size=14, color="444444")  # Charcoal text
 
-            section_header_fill = PatternFill(start_color="FFE5B4", end_color="FFE5B4", fill_type="solid")  # Soft Peach
+            section_header_fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")
             section_header_font = Font(bold=True, size=11, color="444444")
 
             # Special cells
-            window_fill = PatternFill(start_color="D6EAF8", end_color="D6EAF8", fill_type="solid")  # Soft Sky Blue
+            window_fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")  
             window_font = Font(bold=True, size=12, color="444444")
 
-            door_fill = PatternFill(start_color="FADBD8", end_color="FADBD8", fill_type="solid")  # Pale Rose
+            door_fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")
             door_font = Font(bold=True, size=11, color="444444")
 
             # Student columns (soft alternating colors)
-            col1_fill = PatternFill(start_color="D5F5E3", end_color="D5F5E3", fill_type="solid")  # Mint/Sage
-            col2_fill = PatternFill(start_color="FDEBD0", end_color="FDEBD0", fill_type="solid")  # Light Peach
-            col3_fill = PatternFill(start_color="FADBD8", end_color="FADBD8", fill_type="solid")  # Light Coral
-            col4_fill = PatternFill(start_color="E8DAEF", end_color="E8DAEF", fill_type="solid")  # Light Lavender
+            col1_fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")  
+            col2_fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")  
+            col3_fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")
+            col4_fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")
 
             # Column header
-            col_header_fill = PatternFill(start_color="D7BDE2", end_color="D7BDE2", fill_type="solid")  # Lavender Purple
+            col_header_fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")  
             col_header_font = Font(bold=True, size=10, color="444444")
 
             # Student font
