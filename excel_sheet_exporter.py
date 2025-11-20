@@ -1259,7 +1259,9 @@ class ExcelSheetExporter:
                 
                 # Write main timetable
                 clean_schedule = schedule.replace('Free', '-')
-                clean_schedule.to_excel(w, sheet_name='Timetable', index=True, startrow=0)
+                # Convert to list format and write
+                list_schedule = self._convert_schedule_to_list_format(clean_schedule, "7th_Semester", "Basket_System")
+                list_schedule.to_excel(w, sheet_name='Timetable', index=False, startrow=0)
                 
                 # Apply color coding
                 # try:
