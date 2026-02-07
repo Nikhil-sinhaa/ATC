@@ -1,0 +1,1525 @@
+Starting Timetable Generator...
+openpyxl is available
+SUCCESS: Directories created
+Input directory: C:\College\Notes\SDTT\SOFTWARE\1142\Automatic-Time-Table-Final_2.0\sdtt_inputs
+Output directory: C:\College\Notes\SDTT\SOFTWARE\1142\Automatic-Time-Table-Final_2.0\output
+SUCCESS: All required Excel files are present.
+SUCCESS: Loaded course_data.xlsx (66 records)
+Columns: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+First few rows:
+  Course Code  ... Combined Class
+0       EC161  ...            YES
+1       CS161  ...             NO
+2       HS161  ...             NO
+3       MA161  ...            YES
+4       DS161  ...            YES
+
+[5 rows x 10 columns]
+SUCCESS: Loaded additional sheet 'Elective data' from course_data.xlsx (20 records)
+SUCCESS: Loaded additional sheet 'Minor data' from course_data.xlsx (20 records)
+SUCCESS: Loaded additional sheet '7th sem ' from course_data.xlsx (15 records)
+SUCCESS: Loaded classroom_data.xlsx (36 records)
+Columns: ['Room Number', 'Type', 'Capacity', 'Facilities', 'exam capacity']
+First few rows:
+  Room Number             Type Capacity          Facilities  exam capacity
+0        C001  large classroom      120                 NaN              0
+1        C002  large classroom      120           Projector              0
+2        C003  large classroom      135           Projector              0
+3        C004       Auditorium      240  Audio/Video System              0
+4        C101        classroom       96           Projector             48
+SUCCESS: Loaded faculty_availability.xlsx (46 records)
+SUCCESS: Loaded student_data.xlsx (1000 records)
+INFO: Optional file not found: exam_data.xlsx (will continue without it)
+Loaded 45 faculty members for invigilation
+Environment setup completed
+
+EXCEL DATA SUMMARY:
+  course: 66 records
+  course_elective_data: 20 records
+  course_minor_data: 20 records
+  course_7th_sem: 15 records
+  classroom: 36 records
+  facultyavailability: 46 records
+  student: 1000 records
+
+COURSES BY SEMESTER:
+  Semester 1: 21 courses
+  Semester 3: 24 courses
+  Semester 5: 17 courses
+  Semester 7: 4 courses
+
+================================================================================
+GENERATING TIMETABLES FROM EXCEL FILES
+INPUT DIRECTORY: C:\College\Notes\SDTT\SOFTWARE\1142\Automatic-Time-Table-Final_2.0\sdtt_inputs
+OUTPUT DIRECTORY: C:\College\Notes\SDTT\SOFTWARE\1142\Automatic-Time-Table-Final_2.0\output
+DEPARTMENTS: CSE-A, CSE-B, DSAI, ECE
+TARGET SEMESTERS: [1]
+SESSIONS: Pre-Mid, Post-Mid
+================================================================================
+
+
+PROCESSING SEMESTER 1
+--------------------------------------------------
+
+============================================================
+GENERATING SEMESTER 1 TIMETABLE
+============================================================
+Creating sem1_timetable.xlsx...
+SUCCESS: Added Course_Summary sheet with 21 courses
+
+Processing CSE-A:
+  Pre-Mid session...
+    Generating CSE-A - Pre-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+    Found 7 LTPSC-valid courses for CSE-A
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+    Found 1 ELECTIVE course(s) in CSE-A Pre-Mid: 1-ELEC
+      Scheduling 1-ELEC [ELECTIVE]: L=2, T=1, P=0
+      -> Scheduling ELECTIVE lectures for 1-ELEC: 2 per week
+      Assigned common elective slots for semester 1: [('MON', '09:00-09:30'), ('WED', '10:30-11:00')]
+      -> Successfully scheduled 2 elective lecture(s) for 1-ELEC
+      -> Scheduling ELECTIVE tutorials for 1-ELEC: 1 per week
+      Assigned common elective tutorial slots for semester 1: [('FRI', '09:00-09:30')]
+      -> Successfully scheduled 1 elective tutorial(s) for 1-ELEC
+      Scheduling 1-HSS: L=3, T=0, P=0
+      Scheduling CS161: L=3, T=0, P=1
+      Scheduling HS161: L=2, T=1, P=0
+      Scheduling DS161 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for DS161 (group: CSE)
+      -> Pre-check: applied_lec=0, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=2, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 2
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class DS161
+      Scheduling EC161 [COMBINED]: L=3, T=0, P=1
+      -> Scheduling COMBINED CLASS for EC161 (group: CSE)
+      -> Pre-check: applied_lec=0, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=3, combined_tut=0, combined_lab=1
+      -> combined_slot_list length: 4
+      -> Success counts: {'lectures': 3, 'tutorials': 0, 'labs': 1}
+      -> Assigned C004 (auditorium) for combined class EC161
+    Schedule Summary for CSE-A - Pre-Mid:
+      Total courses expected: 6
+      Fully scheduled: 6
+    Completed CSE-A - Pre-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+    SUCCESS: CSE-A_Pre-Mid created with course details
+  Post-Mid session...
+    Generating CSE-A - Post-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+    Found 7 LTPSC-valid courses for CSE-A
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+    Found 1 ELECTIVE course(s) in CSE-A Post-Mid: 1-ELEC
+      Scheduling 1-ELEC [ELECTIVE]: L=2, T=1, P=0
+      -> Scheduling ELECTIVE lectures for 1-ELEC: 2 per week
+      Using common elective slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 2 elective lecture(s) for 1-ELEC
+      -> Scheduling ELECTIVE tutorials for 1-ELEC: 1 per week
+      Using common elective tutorial slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 1 elective tutorial(s) for 1-ELEC
+      Scheduling 1-HSS: L=3, T=0, P=0
+      Scheduling CS161: L=3, T=0, P=1
+      Scheduling HS161: L=2, T=1, P=0
+      Scheduling MA161 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for MA161 (group: CSE)
+      -> Pre-check: applied_lec=0, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=2, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 2
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class MA161
+      Scheduling MA162 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for MA162 (group: CSE)
+      -> Pre-check: applied_lec=0, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=2, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 2
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class MA162
+    Schedule Summary for CSE-A - Post-Mid:
+      Total courses expected: 6
+      Fully scheduled: 6
+    Completed CSE-A - Post-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+    SUCCESS: CSE-A_Post-Mid created with course details
+
+Processing CSE-B:
+  Pre-Mid session...
+    Generating CSE-B - Pre-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+    Found 7 LTPSC-valid courses for CSE-B
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+    Found 1 ELECTIVE course(s) in CSE-B Pre-Mid: 1-ELEC
+      Scheduling 1-ELEC [ELECTIVE]: L=2, T=1, P=0
+      -> Scheduling ELECTIVE lectures for 1-ELEC: 2 per week
+      Using common elective slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 2 elective lecture(s) for 1-ELEC
+      -> Scheduling ELECTIVE tutorials for 1-ELEC: 1 per week
+      Using common elective tutorial slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 1 elective tutorial(s) for 1-ELEC
+      Scheduling 1-HSS: L=3, T=0, P=0
+      Scheduling CS161: L=3, T=0, P=1
+      Scheduling HS161: L=2, T=1, P=0
+      Scheduling DS161 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for DS161 (group: CSE)
+      -> Pre-check: applied_lec=1, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=1, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 1
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class DS161
+      Scheduling EC161 [COMBINED]: L=3, T=0, P=1
+      -> Scheduling COMBINED CLASS for EC161 (group: CSE)
+      -> Pre-check: applied_lec=0, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=3, combined_tut=0, combined_lab=1
+      -> combined_slot_list length: 4
+      -> Success counts: {'lectures': 3, 'tutorials': 0, 'labs': 1}
+      -> Assigned C004 (auditorium) for combined class EC161
+    Schedule Summary for CSE-B - Pre-Mid:
+      Total courses expected: 6
+      Fully scheduled: 6
+    Completed CSE-B - Pre-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+    SUCCESS: CSE-B_Pre-Mid created with course details
+  Post-Mid session...
+    Generating CSE-B - Post-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+    Found 7 LTPSC-valid courses for CSE-B
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+    Found 1 ELECTIVE course(s) in CSE-B Post-Mid: 1-ELEC
+      Scheduling 1-ELEC [ELECTIVE]: L=2, T=1, P=0
+      -> Scheduling ELECTIVE lectures for 1-ELEC: 2 per week
+      Using common elective slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 2 elective lecture(s) for 1-ELEC
+      -> Scheduling ELECTIVE tutorials for 1-ELEC: 1 per week
+      Using common elective tutorial slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 1 elective tutorial(s) for 1-ELEC
+      Scheduling 1-HSS: L=3, T=0, P=0
+      Scheduling CS161: L=3, T=0, P=1
+      Scheduling HS161: L=2, T=1, P=0
+      Scheduling MA161 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for MA161 (group: CSE)
+      -> Pre-check: applied_lec=1, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=1, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 1
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class MA161
+      Scheduling MA162 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for MA162 (group: CSE)
+      -> Pre-check: applied_lec=0, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=2, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 2
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class MA162
+    Schedule Summary for CSE-B - Post-Mid:
+      Total courses expected: 6
+      Fully scheduled: 6
+    Completed CSE-B - Post-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+    SUCCESS: CSE-B_Post-Mid created with course details
+
+Processing DSAI:
+  Pre-Mid session...
+    Generating DSAI - Pre-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+    Found 7 LTPSC-valid courses for DSAI
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+    Found 1 ELECTIVE course(s) in DSAI Pre-Mid: 1-ELEC
+      Scheduling 1-ELEC [ELECTIVE]: L=2, T=0, P=0
+      -> Scheduling ELECTIVE lectures for 1-ELEC: 2 per week
+      Using common elective slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 2 elective lecture(s) for 1-ELEC
+      Scheduling 1-HSS: L=3, T=0, P=0
+      Scheduling CS161: L=3, T=0, P=1
+      Scheduling MA161 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for MA161 (group: DSAI_ECE)
+      -> Pre-check: applied_lec=1, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=1, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 1
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class MA161
+      Scheduling MA162 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for MA162 (group: DSAI_ECE)
+      -> Pre-check: applied_lec=2, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=0, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 0
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class MA162
+    Schedule Summary for DSAI - Pre-Mid:
+      Total courses expected: 5
+      Fully scheduled: 5
+    Completed DSAI - Pre-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+    SUCCESS: DSAI_Pre-Mid created with course details
+  Post-Mid session...
+    Generating DSAI - Post-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+    Found 7 LTPSC-valid courses for DSAI
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+    Found 1 ELECTIVE course(s) in DSAI Post-Mid: 1-ELEC
+      Scheduling 1-ELEC [ELECTIVE]: L=2, T=0, P=0
+      -> Scheduling ELECTIVE lectures for 1-ELEC: 2 per week
+      Using common elective slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 2 elective lecture(s) for 1-ELEC
+      Scheduling 1-HSS: L=3, T=0, P=0
+      Scheduling CS161: L=3, T=0, P=1
+      Scheduling EC161 [COMBINED]: L=3, T=0, P=1
+      -> Scheduling COMBINED CLASS for EC161 (group: DSAI_ECE)
+      -> Pre-check: applied_lec=0, applied_tut=0, applied_lab=1
+      -> Post-assign: combined_lec=3, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 3
+      -> Success counts: {'lectures': 3, 'tutorials': 0, 'labs': 1}
+      -> Assigned C004 (auditorium) for combined class EC161
+      Scheduling DS161 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for DS161 (group: DSAI_ECE)
+      -> Pre-check: applied_lec=1, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=1, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 1
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class DS161
+    Schedule Summary for DSAI - Post-Mid:
+      Total courses expected: 5
+      Fully scheduled: 5
+    Completed DSAI - Post-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+    SUCCESS: DSAI_Post-Mid created with course details
+
+Processing ECE:
+  Pre-Mid session...
+    Generating ECE - Pre-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+    Found 7 LTPSC-valid courses for ECE
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+    Found 1 ELECTIVE course(s) in ECE Pre-Mid: 1-ELEC
+      Scheduling 1-ELEC [ELECTIVE]: L=2, T=0, P=0
+      -> Scheduling ELECTIVE lectures for 1-ELEC: 2 per week
+      Using common elective slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 2 elective lecture(s) for 1-ELEC
+      Scheduling 1-HSS: L=3, T=0, P=0
+      Scheduling CS161: L=3, T=0, P=1
+      Scheduling MA161 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for MA161 (group: DSAI_ECE)
+      -> Pre-check: applied_lec=0, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=1, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 1
+      -> Success counts: {'lectures': 1, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class MA161
+      ERROR: MA161 - Failed to schedule: 1/2 lectures
+      Scheduling MA162 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for MA162 (group: DSAI_ECE)
+      -> Pre-check: applied_lec=0, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=2, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 2
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class MA162
+    Schedule Summary for ECE - Pre-Mid:
+      Total courses expected: 5
+      Fully scheduled: 4
+      Partially scheduled: 1 (MA161)
+    Completed ECE - Pre-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+    SUCCESS: ECE_Pre-Mid created with course details
+  Post-Mid session...
+    Generating ECE - Post-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+    Found 7 LTPSC-valid courses for ECE
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+    Found 1 ELECTIVE course(s) in ECE Post-Mid: 1-ELEC
+      Scheduling 1-ELEC [ELECTIVE]: L=2, T=0, P=0
+      -> Scheduling ELECTIVE lectures for 1-ELEC: 2 per week
+      Using common elective slots for 1-ELEC (already assigned for semester 1)
+      -> Successfully scheduled 2 elective lecture(s) for 1-ELEC
+      Scheduling 1-HSS: L=3, T=0, P=0
+      Scheduling CS161: L=3, T=0, P=1
+      Scheduling EC161 [COMBINED]: L=3, T=0, P=1
+      -> Scheduling COMBINED CLASS for EC161 (group: DSAI_ECE)
+      -> Pre-check: applied_lec=2, applied_tut=0, applied_lab=1
+      -> Post-assign: combined_lec=1, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 1
+      -> Success counts: {'lectures': 3, 'tutorials': 0, 'labs': 1}
+      -> Assigned C004 (auditorium) for combined class EC161
+      Scheduling DS161 [COMBINED]: L=2, T=0, P=0
+      -> Scheduling COMBINED CLASS for DS161 (group: DSAI_ECE)
+      -> Pre-check: applied_lec=1, applied_tut=0, applied_lab=0
+      -> Post-assign: combined_lec=1, combined_tut=0, combined_lab=0
+      -> combined_slot_list length: 1
+      -> Success counts: {'lectures': 2, 'tutorials': 0, 'labs': 0}
+      -> Assigned C004 (auditorium) for combined class DS161
+    Schedule Summary for ECE - Post-Mid:
+      Total courses expected: 5
+      Fully scheduled: 5
+    Completed ECE - Post-Mid
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+    SUCCESS: ECE_Post-Mid created with course details
+  SUCCESS: Added Electives sheet (5 courses)
+  No minor data found for semester 1 - creating empty Minor sheet
+  SUCCESS: Added Minor sheet (0 courses)
+
+SUCCESS: Created sem1_timetable.xlsx
+  - 8 department schedules
+  - Course summary sheet
+  - Electives sheet
+  - Minor sheet
+SUCCESS: Semester 1 completed successfully
+
+================================================================================
+GENERATING SEMESTER 7 UNIFIED TIMETABLE
+================================================================================
+
+============================================================
+GENERATING SEMESTER 7 UNIFIED TIMETABLE (BASKETS)
+============================================================
+Creating sem7_timetable.xlsx...
+Found 4 baskets: 7B1, 7B2, 7B3, 7B4
+Found 0 non-basket courses
+    SUCCESS: Main timetable created with 4 baskets
+    Found 7th semester sheet: course_7th_sem with 15 courses
+    SUCCESS: Basket assignments sheet created with 15 entries
+
+SUCCESS: Created sem7_timetable.xlsx
+  - Unified timetable with baskets (9:00 AM - 5:30 PM, 2 classes per basket)
+  - Basket assignments sheet
+SUCCESS: Semester 7 timetable generated
+
+================================================================================
+EXPORT COMPLETE!
+Generated 1/1 timetable files
+
+Each Excel file contains:
+  - CSE-A_Pre-Mid
+  - CSE-A_Post-Mid
+  - CSE-B_Pre-Mid
+  - CSE-B_Post-Mid
+  - DSAI_Pre-Mid
+  - DSAI_Post-Mid
+  - ECE_Pre-Mid
+  - ECE_Post-Mid
+  - Course_Summary sheet
+
+Files saved in: C:\College\Notes\SDTT\SOFTWARE\1142\Automatic-Time-Table-Final_2.0\output
+================================================================================
+
+================================================================================
+GENERATING EXAM TIMETABLE
+================================================================================
+
+================================================================================
+GENERATING EXAM TIMETABLE
+================================================================================
+
+Collecting Pre-Mid courses...
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+Found 8 unique Pre-Mid courses
+
+Collecting Post-Mid courses...
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+Found 8 unique Post-Mid courses
+  Calculated required exam days: 7 (max courses per dept: 6)
+  Calculated required exam days: 7 (max courses per dept: 6)
+
+Using 7 exam days: Saturday, Monday, Monday, Tuesday, Wednesday, Thursday, Friday
+
+Scheduling Mid-Semester exams (Pre-Mid courses)...
+
+Scheduling End-Semester exams (Post-Mid courses)...
+  Written Mid-Semester schedule with 8 courses in list format
+  Written End-Semester schedule with 8 courses in list format
+  Applied formatting to worksheets
+
+Generating Invigilation Data...
+    Generating invigilation for 7 days, 6 classrooms per session
+  Created Invigilation Data sheet with 84 assignments
+    - 24 exam classrooms available
+    - 45 faculty available
+  Applied formatting to Invigilation Data sheet
+
+SUCCESS: Created exam_timetable.xlsx
+  - Mid-Semester sheet: 8 courses distributed
+  - End-Semester sheet: 8 courses distributed
+  - Invigilation Data sheet: 84 assignments
+  - File saved in: C:\College\Notes\SDTT\SOFTWARE\1142\Automatic-Time-Table-Final_2.0\output
+SUCCESS: Exam timetable generated
+
+ROOM ALLOCATION CONFLICTS DETECTED:
+  - sem_1 THU 14:00-14:30 | Room C004 -> CSE-A:DS161 (Pre-Mid); CSE-B:DS161 (Pre-Mid); CSE-B:DS161 (Pre-Mid); DSAI:DS161 (Post-Mid)
+  - sem_1 THU 14:30-15:00 | Room C004 -> CSE-A:DS161 (Pre-Mid); CSE-B:DS161 (Pre-Mid); CSE-B:DS161 (Pre-Mid); DSAI:DS161 (Post-Mid)
+  - sem_1 THU 15:00-15:30 | Room C004 -> CSE-A:DS161 (Pre-Mid); CSE-B:DS161 (Pre-Mid); CSE-B:DS161 (Pre-Mid); DSAI:DS161 (Post-Mid); ECE:MA162 (Pre-Mid)
+  - sem_1 THU 15:30-16:00 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid); ECE:MA162 (Pre-Mid)
+  - sem_1 TUE 16:00-16:30 | Room C004 -> CSE-A:MA162 (Post-Mid); CSE-B:MA162 (Post-Mid); DSAI:MA162 (Pre-Mid)
+  - sem_1 TUE 16:30-17:00 | Room C004 -> CSE-A:MA162 (Post-Mid); CSE-B:MA162 (Post-Mid); DSAI:MA162 (Pre-Mid)
+  - sem_1 TUE 17:00-17:30 | Room C004 -> CSE-A:MA162 (Post-Mid); CSE-B:MA162 (Post-Mid); DSAI:MA162 (Pre-Mid)
+  - sem_1 WED 14:30-15:00 | Room C004 -> CSE-A:DS161 (Pre-Mid); DSAI:MA161 (Pre-Mid); ECE:MA161 (Pre-Mid)
+  - sem_1 WED 15:00-15:30 | Room C004 -> CSE-A:DS161 (Pre-Mid); DSAI:MA161 (Pre-Mid); ECE:MA161 (Pre-Mid)
+  - sem_1 WED 16:30-17:00 | Room C004 -> CSE-A:MA161 (Post-Mid); CSE-B:MA161 (Post-Mid); DSAI:MA161 (Pre-Mid); ECE:MA162 (Pre-Mid)
+  - sem_1 WED 17:00-17:30 | Room C004 -> CSE-A:MA161 (Post-Mid); CSE-B:MA161 (Post-Mid); DSAI:MA161 (Pre-Mid); ECE:MA162 (Pre-Mid)
+  - sem_1 WED 15:30-16:00 | Room C004 -> CSE-A:DS161 (Pre-Mid); DSAI:MA161 (Pre-Mid); ECE:MA161 (Pre-Mid)
+  - sem_1 WED 10:30-11:00 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid)
+  - sem_1 WED 11:00-11:30 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid)
+  - sem_1 WED 11:30-12:00 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid)
+  - sem_1 THU 16:00-16:30 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid); ECE:MA162 (Pre-Mid)
+  - sem_1 THU 16:30-17:00 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid)
+  - sem_1 FRI 15:00-15:30 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid); DSAI:DS161 (Post-Mid); ECE:DS161 (Post-Mid); ECE:DS161 (Post-Mid)
+  - sem_1 FRI 15:30-16:00 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid)
+  - sem_1 FRI 16:00-16:30 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid)
+  - sem_1 TUE 09:00-09:30 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid); DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 TUE 09:30-10:00 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid); DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 TUE 10:00-10:30 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid); DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 TUE 10:30-11:00 | Room C004 -> CSE-A:EC161 (Pre-Mid); CSE-B:EC161 (Pre-Mid); DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 TUE 15:00-15:30 | Room C004 -> CSE-A:MA162 (Post-Mid); CSE-B:MA162 (Post-Mid); DSAI:MA162 (Pre-Mid)
+  - sem_1 TUE 15:30-16:00 | Room C004 -> CSE-A:MA162 (Post-Mid); CSE-B:MA162 (Post-Mid); DSAI:MA162 (Pre-Mid)
+  - sem_1 WED 09:00-09:30 | Room C004 -> DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 WED 09:30-10:00 | Room C004 -> DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 WED 10:00-10:30 | Room C004 -> DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 MON 16:00-16:30 | Room C004 -> DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 MON 16:30-17:00 | Room C004 -> DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 MON 17:00-17:30 | Room C004 -> DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 WED 16:00-16:30 | Room C004 -> CSE-A:MA161 (Post-Mid); CSE-B:MA161 (Post-Mid); DSAI:MA161 (Pre-Mid)
+  - sem_1 THU 10:00-10:30 | Room C004 -> CSE-A:MA161 (Post-Mid); CSE-B:MA161 (Post-Mid); DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 THU 10:30-11:00 | Room C004 -> CSE-A:MA161 (Post-Mid); CSE-B:MA161 (Post-Mid)
+  - sem_1 THU 11:00-11:30 | Room C004 -> CSE-A:MA161 (Post-Mid); CSE-B:MA161 (Post-Mid)
+  - sem_1 TUE 14:30-15:00 | Room C004 -> CSE-A:MA162 (Post-Mid); CSE-B:MA162 (Post-Mid); DSAI:MA162 (Pre-Mid)
+  - sem_1 FRI 14:30-15:00 | Room C004 -> DSAI:DS161 (Post-Mid); ECE:DS161 (Post-Mid); ECE:DS161 (Post-Mid)
+  - sem_1 THU 09:00-09:30 | Room C004 -> DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 THU 09:30-10:00 | Room C004 -> DSAI:EC161 (Post-Mid); ECE:EC161 (Post-Mid)
+  - sem_1 FRI 14:00-14:30 | Room C004 -> DSAI:DS161 (Post-Mid); ECE:DS161 (Post-Mid); ECE:DS161 (Post-Mid)
+
+================================================================================
+GENERATING SEATING ARRANGEMENTS
+================================================================================
+Loaded 45 faculty members for invigilation
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+  Pre-computing student-course mappings...
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 3: 24
+Duplicated 8 base CSE courses to both CSE-A and CSE-B
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 5: 17
+Duplicated 6 base CSE courses to both CSE-A and CSE-B
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 7: 4
+  Cached 1000 student-course mappings
+
+================================================================================
+GENERATING SEATING ARRANGEMENTS
+================================================================================
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+Total courses loaded: 66
+Available columns in course_data: ['Course Code', 'Course Name', 'Semester', 'Department', 'LTPSC', 'Credits', 'Instructor', 'Registered Students', 'Elective (Yes/No)', 'Combined Class']
+Courses for semester 1: 21
+Duplicated 7 base CSE courses to both CSE-A and CSE-B
+Parsing LTPSC column (assigning defaults for missing/invalid LTPSC)...
+LTPSC parsing completed: 28 courses retained
+
+Dividing courses for CSE-A
+  Auto-including HSS for CSE-A (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-A
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-A:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-A
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-A
+  Verified 1 electives in Pre-Mid session for CSE-A
+  Verified 1 electives in Post-Mid session for CSE-A
+  Session allocation for CSE-A:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for CSE-B
+  Auto-including HSS for CSE-B (semester-wide HSS detected)
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide CSE elective list for CSE-B
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for CSE-B:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 2 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Excluded 1 electives from half-semester processing for CSE
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for CSE-B
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for CSE-B
+  Verified 1 electives in Pre-Mid session for CSE-B
+  Verified 1 electives in Post-Mid session for CSE-B
+  Session allocation for CSE-B:
+     - Pre-Mid: 6 courses
+     - Post-Mid: 6 courses
+     - Overlap (full semester courses): 4 courses
+
+Dividing courses for DSAI
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide DSAI elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for DSAI:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for DSAI
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for DSAI
+  Verified 1 electives in Pre-Mid session for DSAI
+  Verified 1 electives in Post-Mid session for DSAI
+  Session allocation for DSAI:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+
+Dividing courses for ECE
+  Detected 1 HSS course(s) to run full semester
+  Found 1 elective courses (department-local)
+    Elective course codes: 1-ELEC
+  Using semester-wide ECE elective list
+  Total electives after semester-wide merge: 1 electives
+    All elective course codes: 1-ELEC
+  Course breakdown for ECE:
+     - Electives (full sem - in both sessions): 1 courses
+     - HSS (full sem - in both sessions): 1 courses
+     - Credits > 2 (full sem - in both sessions): 1 courses
+     - Credits <= 2 (half sem - split between sessions): 4 courses
+  Split 4 half-sem courses: 2 Pre-Mid, 2 Post-Mid
+  Adding 1 electives to BOTH Pre-Mid and Post-Mid for ECE
+  Adding 1 HSS to BOTH Pre-Mid and Post-Mid for ECE
+  Verified 1 electives in Pre-Mid session for ECE
+  Verified 1 electives in Post-Mid session for ECE
+  Session allocation for ECE:
+     - Pre-Mid: 5 courses
+     - Post-Mid: 5 courses
+     - Overlap (full semester courses): 3 courses
+  Using 7 exam days for seating arrangements: Saturday, Monday, Monday, Tuesday, Wednesday, Thursday, Friday
+  Generating one sheet per room (total: 24 rooms)
+  Created 5 sheets...
+  Created 10 sheets...
+  Created 15 sheets...
+  Created 20 sheets...
+
+SUCCESS: Created seating arrangement file
+  File: C:\College\Notes\SDTT\SOFTWARE\1142\Automatic-Time-Table-Final_2.0\output\seating arrangement.xlsx
+  Total sheets: 24
+  Exam classrooms: 24
+SUCCESS: Seating arrangements generated

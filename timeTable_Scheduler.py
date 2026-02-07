@@ -1349,21 +1349,35 @@ class TimeTableScheduler:
         partially_scheduled_courses = []
         failed_courses = []
         
-        # Reorder courses: schedule those with existing global/semester combined slots first
-        def has_existing_combined(course_row):
-            code = str(course_row.get('Course Code', '')).strip()
-            if not code:
-                return 0
-            # Check global or semester-specific combined slots for any component
-            for comp in ['Lecture', 'Tutorial', 'Lab']:
-                if ('GLOBAL', code, comp) in self.global_combined_course_slots and self.global_combined_course_slots[('GLOBAL', code, comp)]:
-                    return 1
-                if (semester_id, code, comp) in self.semester_combined_course_slots and self.semester_combined_course_slots[(semester_id, code, comp)]:
-                    return 1
+        # Helper to determing group key for combined classes
+        def _get_group_key(dept_label):
+            if dept_label in {'CSE-A', 'CSE-B'}:
+                return 'CSE'
+            if dept_label in {'DSAI', 'ECE'}:
+                return 'DSAI_ECE'
+            return None
+
+        # Reorder courses: schedule Combined Classes FIRST to ensure they anchor the schedule
+        def get_course_priority(course_row):
+            # Priority 1: Combined Classes (must schedule first to sync across depts)
+            # Priority 0: Regular courses
+            
+            # Check for Combined Class flag
+            combined_class_flag = False
+            for colname in ['Combined Class', 'COMBINED CLASS', 'Combined Class ', 'COMBINED CLASS ']:
+                if colname in course_row.index:
+                    combined_class_val = str(course_row.get(colname, '')).strip().upper()
+                    if combined_class_val == 'YES':
+                        combined_class_flag = True
+                        break
+            
+            if combined_class_flag:
+                return 1
             return 0
+
         try:
             session_courses = session_courses.sort_values(
-                by=session_courses.apply(has_existing_combined, axis=1),
+                by=session_courses.apply(get_course_priority, axis=1),
                 ascending=False
             )
         except Exception:

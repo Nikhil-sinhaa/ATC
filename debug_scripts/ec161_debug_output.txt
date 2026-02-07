@@ -1,0 +1,5 @@
+Dept       Code       Combined   LTPSC     
+----------------------------------------
+CSE        EC161      YES        3-0-2-0-2 
+DSAI       EC161      YES        3-0-2-0-2 
+ECE        EC161      YES        3-0-2-0-2 
